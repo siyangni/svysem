@@ -38,6 +38,11 @@
 }
 \value{
 The class extends \code{lavaan}. See \code{\link[=svysem]{svysem()}} for the fitting functions.
+\code{\link[=coef]{coef()}} returns a named numeric vector of the free parameters and
+\code{\link[=vcov]{vcov()}} their design-based covariance matrix. \code{\link[=summary]{summary()}} returns a
+lavaan summary with class \code{svysem.summary}, which adds the design
+information in its \code{svysem} element. \code{\link[=print]{print()}} and \code{show()} print the fit
+and return \code{x} invisibly.
 }
 \description{
 An object of class \code{svysem} is a \link[lavaan:lavaan-class]{lavaan::lavaan} fit whose standard

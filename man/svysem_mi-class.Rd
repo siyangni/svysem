@@ -68,7 +68,8 @@ one-row data frame.}
 \value{
 An object of class \code{svysem_mi}. \code{\link[=coef]{coef()}} returns the pooled point
 estimates, \code{\link[=vcov]{vcov()}} their total covariance, and \code{\link[=summary]{summary()}} an object of
-class \code{svysem_mi.summary}.
+class \code{svysem_mi.summary}. \code{\link[=print]{print()}} and \code{show()} print the header and
+return \code{x} invisibly, as does the print method for the summary.
 }
 \description{
 Fits of one model to each completed survey design, pooled afterwards with

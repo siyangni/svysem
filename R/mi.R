@@ -26,7 +26,8 @@
 #' @slot svysem_call The call that created the object.
 #' @return An object of class `svysem_mi`. [coef()] returns the pooled point
 #'   estimates, [vcov()] their total covariance, and [summary()] an object of
-#'   class `svysem_mi.summary`.
+#'   class `svysem_mi.summary`. [print()] and `show()` print the header and
+#'   return `x` invisibly, as does the print method for the summary.
 #' @seealso [pooled_estimates()], [pooled_wald()], [survey::svydesign()]
 #' @references
 #' Rubin D (1987). Multiple Imputation for Nonresponse in Surveys.

@@ -17,6 +17,11 @@
 #'   WLSMV, for MLM with `group=`, or for any estimator on a `svyrep.design`.
 #' @slot svysem_call The call to [svysem()], [svycfa()] or [svygrowth()].
 #' @return The class extends `lavaan`. See [svysem()] for the fitting functions.
+#'   [coef()] returns a named numeric vector of the free parameters and
+#'   [vcov()] their design-based covariance matrix. [summary()] returns a
+#'   lavaan summary with class `svysem.summary`, which adds the design
+#'   information in its `svysem` element. [print()] and `show()` print the fit
+#'   and return `x` invisibly.
 #' @references Oberski D (2014). "lavaan.survey: An R Package for Complex
 #'   Survey Analysis of Structural Equation Models." Journal of Statistical
 #'   Software, 57(1), 1--27. \doi{10.18637/jss.v057.i01}
