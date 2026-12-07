@@ -26,7 +26,8 @@
 #' @slot svysem_call The call that created the object.
 #' @return An object of class `svysem_mi`. [coef()] returns the pooled point
 #'   estimates, [vcov()] their total covariance, and [summary()] an object of
-#'   class `svysem_mi.summary`.
+#'   class `svysem_mi.summary`. [print()] and `show()` print the header and
+#'   return `x` invisibly, as does the print method for the summary.
 #' @seealso [pooled_estimates()], [pooled_wald()], [survey::svydesign()]
 #' @references
 #' Rubin D (1987). Multiple Imputation for Nonresponse in Surveys.
@@ -330,16 +331,16 @@ svygrowth.svyimputationList <- function(model, design,
 
 #' @rdname svysem_mi-class
 #' @export
-setMethod("show", "svysem_mi", function(object) {
-  st <- object@status
+print.svysem_mi <- function(x, ...) {
+  st <- x@status
   cat("svysem_mi (multiple imputation)\n")
-  cat("Estimator: ", object@estimator, "\n", sep = "")
+  cat("Estimator: ", x@estimator, "\n", sep = "")
   cat(
-    "Imputations: ", length(object@fits), " used / ", nrow(st), " supplied\n",
+    "Imputations: ", length(x@fits), " used / ", nrow(st), " supplied\n",
     sep = ""
   )
-  cat("Design degrees of freedom: ", format(object@df), "\n", sep = "")
-  cat("Observations: ", format(object@nobs_used), "\n", sep = "")
+  cat("Design degrees of freedom: ", format(x@df), "\n", sep = "")
+  cat("Observations: ", format(x@nobs_used), "\n", sep = "")
   cat(
     "Not converged: ", sum(st$no.conv),
     "; no SE: ", sum(st$no.se),
@@ -347,5 +348,11 @@ setMethod("show", "svysem_mi", function(object) {
     "\n",
     sep = ""
   )
-  invisible(object)
+  invisible(x)
+}
+
+#' @rdname svysem_mi-class
+#' @export
+setMethod("show", "svysem_mi", function(object) {
+  print.svysem_mi(object)
 })

@@ -34,6 +34,11 @@ svysem fit. \code{se = FALSE} returns the standardized point estimates only.
 After \code{library(lavaan)} is called later than \code{library(svysem)}, call
 \code{svysem::standardizedSolution()}.
 }
+\examples{
+design <- simulate_design(n_psu = 6, n_per = 4, n_strata = 2, seed = 1)
+fit <- svycfa("f =~ y1 + y2 + y3 + y4", design)
+head(standardizedSolution(fit))
+}
 \seealso{
 \link[=parameterEstimates]{parameterEstimates()},
 \code{\link[lavaan:standardizedSolution]{lavaan::standardizedSolution()}}

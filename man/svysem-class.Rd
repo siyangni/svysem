@@ -7,6 +7,7 @@
 \alias{vcov.svysem}
 \alias{coef,svysem-method}
 \alias{vcov,svysem-method}
+\alias{print.svysem}
 \alias{show,svysem-method}
 \alias{summary,svysem-method}
 \alias{print.svysem.summary}
@@ -20,6 +21,8 @@
 
 \S4method{vcov}{svysem}(object, ...)
 
+\method{print}{svysem}(x, ...)
+
 \S4method{show}{svysem}(object)
 
 \S4method{summary}{svysem}(object, ...)
@@ -31,10 +34,15 @@
 
 \item{...}{Passed to the lavaan summary.}
 
-\item{x}{A summary of a \code{svysem} fit.}
+\item{x}{A \code{svysem} fit or its summary.}
 }
 \value{
 The class extends \code{lavaan}. See \code{\link[=svysem]{svysem()}} for the fitting functions.
+\code{\link[=coef]{coef()}} returns a named numeric vector of the free parameters and
+\code{\link[=vcov]{vcov()}} their design-based covariance matrix. \code{\link[=summary]{summary()}} returns a
+lavaan summary with class \code{svysem.summary}, which adds the design
+information in its \code{svysem} element. \code{\link[=print]{print()}} and \code{show()} print the fit
+and return \code{x} invisibly.
 }
 \description{
 An object of class \code{svysem} is a \link[lavaan:lavaan-class]{lavaan::lavaan} fit whose standard

@@ -41,6 +41,11 @@ method supplies \code{se = TRUE}, so the default table includes \code{se}, \code
 \code{library(lavaan)} is called later than \code{library(svysem)}, call
 \code{svysem::parameterEstimates()}.
 }
+\examples{
+design <- simulate_design(n_psu = 6, n_per = 4, n_strata = 2, seed = 1)
+fit <- svycfa("f =~ y1 + y2 + y3 + y4", design)
+head(parameterEstimates(fit))
+}
 \seealso{
 \link[=standardizedSolution]{standardizedSolution()},
 \code{\link[lavaan:parameterEstimates]{lavaan::parameterEstimates()}}

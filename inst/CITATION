@@ -5,6 +5,6 @@ bibentry(
   title = "svysem: Design-Based Structural Equation Models for Complex Surveys",
   author = person("Siyang", "Ni", email = "johnni.nj@gmail.com"),
   year = "2026",
-  note = "R package version 0.3.0",
+  note = paste("R package version", meta$Version),
   url = "https://github.com/siyangni/svysem"
 )

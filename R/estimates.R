@@ -27,6 +27,10 @@
 #' @return The data frame from [lavaan::parameterEstimates()].
 #' @seealso [standardizedSolution()][standardizedSolution],
 #'   [lavaan::parameterEstimates()]
+#' @examples
+#' design <- simulate_design(n_psu = 6, n_per = 4, n_strata = 2, seed = 1)
+#' fit <- svycfa("f =~ y1 + y2 + y3 + y4", design)
+#' head(parameterEstimates(fit))
 #' @export
 parameterEstimates <- function(object, ...) {
   UseMethod("parameterEstimates")
@@ -62,6 +66,10 @@ parameterEstimates.default <- function(object, ...) {
 #' @return The data frame from [lavaan::standardizedSolution()].
 #' @seealso [parameterEstimates()][parameterEstimates],
 #'   [lavaan::standardizedSolution()]
+#' @examples
+#' design <- simulate_design(n_psu = 6, n_per = 4, n_strata = 2, seed = 1)
+#' fit <- svycfa("f =~ y1 + y2 + y3 + y4", design)
+#' head(standardizedSolution(fit))
 #' @export
 standardizedSolution <- function(object, ...) {
   UseMethod("standardizedSolution")

@@ -75,6 +75,13 @@ test_that("parallel and sequential fits are identical", {
   expect_equal(unname(sqrt(diag(vcov(sequential)))), unname(pe$se), tolerance = 1e-10)
   expect_output(show(sequential), "svysem_mi")
   expect_output(print(summary(sequential)), "no.conv")
+  expect_false(is.null(utils::getS3method("print", "svysem_mi", optional = TRUE)))
+  expect_identical(
+    utils::capture.output(print(sequential)),
+    utils::capture.output(show(sequential))
+  )
+  expect_invisible(print(sequential))
+  expect_silent(pooled_estimates(sequential))
   expect_equal(lavaan::coef(sequential), coef(sequential))
   expect_equal(lavaan::nobs(sequential), nobs(sequential))
 })

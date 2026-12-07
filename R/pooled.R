@@ -377,7 +377,7 @@ summary.svysem_mi <- function(object, ...) {
   )
 }
 
-#' @param x A summary of a `svysem_mi` object.
+#' @param x A `svysem_mi` object or its summary.
 #' @rdname svysem_mi-class
 #' @export
 print.svysem_mi.summary <- function(x, ...) {

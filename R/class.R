@@ -17,6 +17,11 @@
 #'   WLSMV, for MLM with `group=`, or for any estimator on a `svyrep.design`.
 #' @slot svysem_call The call to [svysem()], [svycfa()] or [svygrowth()].
 #' @return The class extends `lavaan`. See [svysem()] for the fitting functions.
+#'   [coef()] returns a named numeric vector of the free parameters and
+#'   [vcov()] their design-based covariance matrix. [summary()] returns a
+#'   lavaan summary with class `svysem.summary`, which adds the design
+#'   information in its `svysem` element. [print()] and `show()` print the fit
+#'   and return `x` invisibly.
 #' @references Oberski D (2014). "lavaan.survey: An R Package for Complex
 #'   Survey Analysis of Structural Equation Models." Journal of Statistical
 #'   Software, 57(1), 1--27. \doi{10.18637/jss.v057.i01}
@@ -106,17 +111,25 @@ svysem_new <- function(fit, design, svysem_call, estimator = "MLM",
 }
 
 #' @rdname svysem-class
+#' @param x A `svysem` fit or its summary.
+#' @export
+print.svysem <- function(x, ...) {
+  cat(
+    "svysem fit\n",
+    "Estimator: ", x@estimator, "\n",
+    "Variance method: ", x@variance_method, "\n",
+    "Design df: ", x@df, "\n",
+    sep = ""
+  )
+  methods::show(methods::as(x, "lavaan"))
+  invisible(x)
+}
+
+#' @rdname svysem-class
 #' @param object A `svysem` fit.
 #' @export
 setMethod("show", "svysem", function(object) {
-  cat(
-    "svysem fit\n",
-    "Estimator: ", object@estimator, "\n",
-    "Variance method: ", object@variance_method, "\n",
-    "Design df: ", object@df, "\n",
-    sep = ""
-  )
-  methods::show(methods::as(object, "lavaan"))
+  print.svysem(object)
 })
 
 #' @rdname svysem-class
@@ -134,7 +147,6 @@ setMethod("summary", "svysem", function(object, ...) {
 })
 
 #' @rdname svysem-class
-#' @param x A summary of a `svysem` fit.
 #' @export
 print.svysem.summary <- function(x, ...) {
   meta <- x$svysem

@@ -1,5 +1,6 @@
-# svysem (unreleased)
+# svysem 0.3.2
 
+* `svysem` and `svysem_mi` objects have `print()` methods. `show()` calls them, so autoprinting is unchanged. The fitting functions print nothing.
 * MLR standard errors cover equality constraints: a shared label, `==`, and a nonlinear `==`, including `effect.coding`. The sandwich uses lavaan's constraint basis. `std.lv` is unchanged.
 * Multigroup MLM no longer reports `chisq.scaled`. That value was lavaan's weight-only Yuan-Bentler statistic, not a design-based scaled chi-square. `chisq` remains the maximum-likelihood statistic.
 * The design error names `svyrep.design` as an accepted class. The MLM `missing = "ml"` error says to use MLR.
