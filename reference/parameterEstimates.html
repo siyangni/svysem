@@ -9,7 +9,7 @@ fit."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">svysem</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,6 +98,20 @@ method supplies <code>se = TRUE</code>, so the default table includes <code>se</
 <code><a href="https://rdrr.io/pkg/lavaan/man/parameterEstimates.html" class="external-link">lavaan::parameterEstimates()</a></code></p></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="simulate_design.html">simulate_design</a></span><span class="op">(</span>n_psu <span class="op">=</span> <span class="fl">6</span>, n_per <span class="op">=</span> <span class="fl">4</span>, n_strata <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="svysem.html">svycfa</a></span><span class="op">(</span><span class="st">"f =~ y1 + y2 + y3 + y4"</span>, <span class="va">design</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">parameterEstimates</span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lhs op rhs   est    se      z pvalue ci.lower ci.upper</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   f =~  y1 1.000 0.000     NA     NA    1.000    1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   f =~  y2 1.044 0.070 14.832  0.000    0.906    1.182</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   f =~  y3 1.071 0.107 10.005  0.000    0.861    1.281</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   f =~  y4 1.219 0.106 11.509  0.000    1.011    1.426</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  y1 ~~  y1 0.334 0.088  3.783  0.000    0.161    0.508</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  y2 ~~  y2 0.118 0.057  2.068  0.039    0.006    0.229</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

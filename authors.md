@@ -10,13 +10,13 @@ Source:
 [`inst/CITATION`](https://github.com/siyangni/svysem/blob/main/inst/CITATION)
 
 Ni S (2026). *svysem: Design-Based Structural Equation Models for
-Complex Surveys*. R package version 0.3.0,
+Complex Surveys*. R package version 0.3.2,
 <https://github.com/siyangni/svysem>.
 
     @Manual{,
       title = {svysem: Design-Based Structural Equation Models for Complex Surveys},
       author = {Siyang Ni},
       year = {2026},
-      note = {R package version 0.3.0},
+      note = {R package version 0.3.2},
       url = {https://github.com/siyangni/svysem},
     }

@@ -10,6 +10,9 @@ or
 ## Usage
 
 ``` r
+# S3 method for class 'svysem_mi'
+print(x, ...)
+
 # S4 method for class 'svysem_mi'
 show(object)
 
@@ -50,17 +53,17 @@ fitMeasures(
 
 ## Arguments
 
-- object:
+- x:
 
-  A `svysem_mi` object.
+  A `svysem_mi` object or its summary.
 
 - ...:
 
   Further arguments, ignored.
 
-- x:
+- object:
 
-  A summary of a `svysem_mi` object.
+  A `svysem_mi` object.
 
 - fit.measures:
 
@@ -93,6 +96,9 @@ An object of class `svysem_mi`.
 estimates, [`vcov()`](https://rdrr.io/r/stats/vcov.html) their total
 covariance, and [`summary()`](https://rdrr.io/r/base/summary.html) an
 object of class `svysem_mi.summary`.
+[`print()`](https://rdrr.io/r/base/print.html) and `show()` print the
+header and return `x` invisibly, as does the print method for the
+summary.
 
 ## Details
 

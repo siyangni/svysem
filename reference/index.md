@@ -15,6 +15,7 @@
   : Standardized solution
 - [`coef(`*`<svysem>`*`)`](https://siyangni.github.io/svysem/reference/svysem-class.md)
   [`vcov(`*`<svysem>`*`)`](https://siyangni.github.io/svysem/reference/svysem-class.md)
+  [`print(`*`<svysem>`*`)`](https://siyangni.github.io/svysem/reference/svysem-class.md)
   [`show(`*`<svysem>`*`)`](https://siyangni.github.io/svysem/reference/svysem-class.md)
   [`summary(`*`<svysem>`*`)`](https://siyangni.github.io/svysem/reference/svysem-class.md)
   [`print(`*`<svysem.summary>`*`)`](https://siyangni.github.io/svysem/reference/svysem-class.md)
@@ -27,7 +28,8 @@
   [`svycfa(`*`<svyimputationList>`*`)`](https://siyangni.github.io/svysem/reference/svysem.svyimputationList.md)
   [`svygrowth(`*`<svyimputationList>`*`)`](https://siyangni.github.io/svysem/reference/svysem.svyimputationList.md)
   : Fit each completed design
-- [`show(`*`<svysem_mi>`*`)`](https://siyangni.github.io/svysem/reference/svysem_mi-class.md)
+- [`print(`*`<svysem_mi>`*`)`](https://siyangni.github.io/svysem/reference/svysem_mi-class.md)
+  [`show(`*`<svysem_mi>`*`)`](https://siyangni.github.io/svysem/reference/svysem_mi-class.md)
   [`coef(`*`<svysem_mi>`*`)`](https://siyangni.github.io/svysem/reference/svysem_mi-class.md)
   [`vcov(`*`<svysem_mi>`*`)`](https://siyangni.github.io/svysem/reference/svysem_mi-class.md)
   [`nobs(`*`<svysem_mi>`*`)`](https://siyangni.github.io/svysem/reference/svysem_mi-class.md)

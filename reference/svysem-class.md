@@ -28,6 +28,9 @@ coef(object, ...)
 # S4 method for class 'svysem'
 vcov(object, ...)
 
+# S3 method for class 'svysem'
+print(x, ...)
+
 # S4 method for class 'svysem'
 show(object)
 
@@ -50,13 +53,20 @@ print(x, ...)
 
 - x:
 
-  A summary of a `svysem` fit.
+  A `svysem` fit or its summary.
 
 ## Value
 
 The class extends `lavaan`. See
 [`svysem()`](https://siyangni.github.io/svysem/reference/svysem.md) for
-the fitting functions.
+the fitting functions. [`coef()`](https://rdrr.io/r/stats/coef.html)
+returns a named numeric vector of the free parameters and
+[`vcov()`](https://rdrr.io/r/stats/vcov.html) their design-based
+covariance matrix. [`summary()`](https://rdrr.io/r/base/summary.html)
+returns a lavaan summary with class `svysem.summary`, which adds the
+design information in its `svysem` element.
+[`print()`](https://rdrr.io/r/base/print.html) and `show()` print the
+fit and return `x` invisibly.
 
 ## Slots
 

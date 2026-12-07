@@ -21,11 +21,12 @@ freedom as the complete-data degrees of freedom (Barnard and Rubin
 ). fitMeasures() reports a pooled scaled chi-square and the mean,
 minimum, and maximum of the robust fit indices. Those indices are not
 pooled with Rubin's rules. Continuous data are fit by maximum likelihood
-with a Satorra-Bentler adjustment, or by robust maximum likelihood (MLR)
-with a Yuan-Bentler adjustment, including missing = "ml". A multigroup
-MLM fit uses replicate weights, so a between-group contrast keeps the
-covariance from primary sampling units that contain more than one group.
-Ordered indicators use WLSMV: point estimates use the weighted
+with a Satorra-Bentler adjustment (MLM), or by robust maximum likelihood
+(MLR) with a Yuan-Bentler adjustment, including missing = "ml". A
+multigroup MLM fit uses replicate weights, so a between-group contrast
+keeps the covariance from primary sampling units that contain more than
+one group. Ordered indicators use weighted least squares with a mean-
+and variance-adjusted test (WLSMV): point estimates use the weighted
 diagonally weighted least squares weight matrix, and standard errors use
 replicate weights. predict() returns factor scores for continuous
 outcomes. A replicate-weight design is accepted.
@@ -35,6 +36,8 @@ outcomes. A replicate-weight design is accepted.
 Useful links:
 
 - <https://github.com/siyangni/svysem>
+
+- <https://siyangni.github.io/svysem/>
 
 - Report bugs at <https://github.com/siyangni/svysem/issues>
 

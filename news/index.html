@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">svysem</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,14 @@
       <small>Source: <a href="https://github.com/siyangni/svysem/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.2" id="svysem-032">svysem 0.3.2<a class="anchor" aria-label="anchor" href="#svysem-032"></a></h2>
+<ul><li>
+<code>svysem</code> and <code>svysem_mi</code> objects have <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> methods. <code>show()</code> calls them, so autoprinting is unchanged. The fitting functions print nothing.</li>
+<li>MLR standard errors cover equality constraints: a shared label, <code>==</code>, and a nonlinear <code>==</code>, including <code>effect.coding</code>. The sandwich uses lavaan’s constraint basis. <code>std.lv</code> is unchanged.</li>
+<li>Multigroup MLM no longer reports <code>chisq.scaled</code>. That value was lavaan’s weight-only Yuan-Bentler statistic, not a design-based scaled chi-square. <code>chisq</code> remains the maximum-likelihood statistic.</li>
+<li>The design error names <code>svyrep.design</code> as an accepted class. The MLM <code>missing = "ml"</code> error says to use MLR.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.1" id="svysem-031">svysem 0.3.1<a class="anchor" aria-label="anchor" href="#svysem-031"></a></h2>
 <ul><li>

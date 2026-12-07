@@ -370,7 +370,7 @@ fit
 #> Estimator: MLM
 #> Variance method: linearization
 #> Design df: 10
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -401,7 +401,7 @@ summary(fit)
 #> Estimator: MLM
 #> Variance method: linearization
 #> Design degrees of freedom: 10
-#> lavaan 0.7-3 ended normally after 1 iteration
+#> lavaan 0.7-4 ended normally after 1 iteration
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB

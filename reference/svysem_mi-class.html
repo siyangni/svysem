@@ -13,7 +13,7 @@ or pooled_wald()."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">svysem</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +54,10 @@ or <code><a href="pooled_wald.html">pooled_wald()</a></code>.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S4 method for class 'svysem_mi'</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'svysem_mi'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'svysem_mi'</span></span>
 <span><span class="fu">show</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'svysem_mi'</span></span>
@@ -96,16 +99,16 @@ or <code><a href="pooled_wald.html">pooled_wald()</a></code>.</p>
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>A <code>svysem_mi</code> object.</p></dd>
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>A <code>svysem_mi</code> object or its summary.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Further arguments, ignored.</p></dd>
 
 
-<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>A summary of a <code>svysem_mi</code> object.</p></dd>
+<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
+<dd><p>A <code>svysem_mi</code> object.</p></dd>
 
 
 <dt id="arg-fit-measures">fit.measures<a class="anchor" aria-label="anchor" href="#arg-fit-measures"></a></dt>
@@ -134,7 +137,8 @@ one-row data frame.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <code>svysem_mi</code>. <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> returns the pooled point
 estimates, <code><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov()</a></code> their total covariance, and <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> an object of
-class <code>svysem_mi.summary</code>.</p>
+class <code>svysem_mi.summary</code>. <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code>show()</code> print the header and
+return <code>x</code> invisibly, as does the print method for the summary.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
