@@ -4,6 +4,7 @@
 \name{svysem_mi-class}
 \alias{svysem_mi-class}
 \alias{svysem_mi}
+\alias{print.svysem_mi}
 \alias{show,svysem_mi-method}
 \alias{coef.svysem_mi}
 \alias{coef,svysem_mi-method}
@@ -15,6 +16,8 @@
 \alias{fitMeasures,svysem_mi-method}
 \title{Multiply imputed design-based SEM}
 \usage{
+\method{print}{svysem_mi}(x, ...)
+
 \S4method{show}{svysem_mi}(object)
 
 \method{coef}{svysem_mi}(object, ...)
@@ -44,11 +47,11 @@
 )
 }
 \arguments{
-\item{object}{A \code{svysem_mi} object.}
+\item{x}{A \code{svysem_mi} object or its summary.}
 
 \item{...}{Further arguments, ignored.}
 
-\item{x}{A summary of a \code{svysem_mi} object.}
+\item{object}{A \code{svysem_mi} object.}
 
 \item{fit.measures}{\code{"all"} or a character vector of measure names to keep.}
 

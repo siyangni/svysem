@@ -260,11 +260,10 @@ pass \verb{cluster=}, which would double-count primary sampling units.
 
 \code{"MLR"} is robust maximum likelihood with a Yuan-Bentler adjustment. The
 variance is a sandwich: lavaan's observed information, and a meat from the
-design variance of the casewise scores (\code{\link[survey:svytotal]{survey::svytotal()}}).
-Equality constraints, including a shared label, \code{==}, and a nonlinear
-\code{==}, are included. The sandwich is solved on lavaan's constraint basis
-and expanded back to the free parameters. \code{std.lv} and
-\code{effect.coding} are accepted.
+design variance of the casewise scores (\code{\link[survey:svytotal]{survey::svytotal()}}). Equality
+constraints, including a shared label, \code{==}, and a nonlinear \code{==}, are
+included. The sandwich is solved on lavaan's constraint basis and expanded
+back to the free parameters. \code{std.lv} and \code{effect.coding} are accepted.
 \code{missing = "ml"} scores the observed indicators; it does not fall back to
 complete cases. On a \code{survey.design} the variance method is linearization.
 On a \code{svyrep.design} it is replication, because \code{\link[survey:svytotal]{survey::svytotal()}} uses

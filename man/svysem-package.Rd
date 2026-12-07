@@ -11,6 +11,7 @@ Design-based estimation of structural equation models uses a model for 'lavaan' 
 Useful links:
 \itemize{
   \item \url{https://github.com/siyangni/svysem}
+  \item \url{https://siyangni.github.io/svysem/}
   \item Report bugs at \url{https://github.com/siyangni/svysem/issues}
 }
 

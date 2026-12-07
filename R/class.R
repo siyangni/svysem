@@ -106,17 +106,25 @@ svysem_new <- function(fit, design, svysem_call, estimator = "MLM",
 }
 
 #' @rdname svysem-class
+#' @param x A `svysem` fit or its summary.
+#' @export
+print.svysem <- function(x, ...) {
+  cat(
+    "svysem fit\n",
+    "Estimator: ", x@estimator, "\n",
+    "Variance method: ", x@variance_method, "\n",
+    "Design df: ", x@df, "\n",
+    sep = ""
+  )
+  methods::show(methods::as(x, "lavaan"))
+  invisible(x)
+}
+
+#' @rdname svysem-class
 #' @param object A `svysem` fit.
 #' @export
 setMethod("show", "svysem", function(object) {
-  cat(
-    "svysem fit\n",
-    "Estimator: ", object@estimator, "\n",
-    "Variance method: ", object@variance_method, "\n",
-    "Design df: ", object@df, "\n",
-    sep = ""
-  )
-  methods::show(methods::as(object, "lavaan"))
+  print.svysem(object)
 })
 
 #' @rdname svysem-class
@@ -134,7 +142,6 @@ setMethod("summary", "svysem", function(object, ...) {
 })
 
 #' @rdname svysem-class
-#' @param x A summary of a `svysem` fit.
 #' @export
 print.svysem.summary <- function(x, ...) {
   meta <- x$svysem

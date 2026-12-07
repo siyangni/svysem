@@ -173,6 +173,9 @@ test_that("lavaan generics see the design-based fit", {
   expect_output(show(fit), "Design df:")
   expect_output(print(summary(fit)), "Design degrees of freedom:")
   expect_output(print(summary(fit)), "Estimator: MLM")
+  expect_false(is.null(utils::getS3method("print", "svysem", optional = TRUE)))
+  expect_identical(utils::capture.output(print(fit)), utils::capture.output(show(fit)))
+  expect_invisible(print(fit))
 
   cfa_fit <- svycfa("f =~ y1 + y2 + y3 + y4", design)
   growth_fit <- svygrowth(
@@ -189,4 +192,11 @@ test_that("lavaan generics see the design-based fit", {
     fixed.x = FALSE, meanstructure = TRUE
   )
   expect_equal(unname(coef(delegated)), unname(coef(fit)), tolerance = 1e-8)
+})
+
+test_that("fitting a svysem prints nothing to the console", {
+  design <- simulate_design(n_psu = 8, n_per = 5, n_strata = 2, seed = 10)
+  expect_silent(
+    svysem("y ~ x1 + x2", design, fixed.x = FALSE, meanstructure = TRUE)
+  )
 })
