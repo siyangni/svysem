@@ -13,8 +13,7 @@ This is a resubmission of svysem. The review said: "You write information messag
 * Local Ubuntu 24.04, R 4.5.3, with lavaan 0.6-21 (the minimum) and with lavaan 0.7-4 (current CRAN). `R CMD check --as-cran` with `_R_CHECK_CRAN_INCOMING_USE_ASPELL_=TRUE`.
 * Local Ubuntu 24.04, R 4.5.3, lavaan 0.7-4, with `_R_CHECK_DEPENDS_ONLY_=true`, so the packages in Suggests are hidden.
 * GitHub Actions: macOS (R release), Windows (R release), and Ubuntu (R devel, release, and oldrel-1, and a job against lavaan-devel).
-* Win-builder R 4.6.2 (release), checked 2026-12-07.
-* Win-builder R-devel was uploaded on 2026-12-07, but no result mail arrived, so there is no win-builder R-devel result. The Ubuntu R-devel job on GitHub Actions passed.
+* Win-builder R 4.6.2 (release) and R-devel (2026-11-17 r90926 ucrt), checked 2026-12-07. Each reported 1 NOTE: New submission.
 
 ## R CMD check results
 
