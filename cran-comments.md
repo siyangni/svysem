@@ -1,12 +1,14 @@
 ## Resubmission
 
+Dear CRAN maintainer
+
 This is a resubmission of svysem. The review said: "You write information messages to the console that cannot be easily suppressed ... -> R/class.R, etc."
 
-* The flagged `cat()` calls were inside S4 `show()` methods in `R/class.R` and `R/mi.R`. They now live in `print.svysem()` and `print.svysem_mi()`, which `show()` calls, so autoprinting is unchanged.
-* The only other `cat()` calls are in `print.svysem.summary()` and `print.svysem_mi.summary()`.
-* No fitting function and no other exported function writes to the console. The same information is available from the objects: `fit@estimator`, `fit@variance_method`, `fit@df`, `summary(fit)$svysem`, and the `@status` slot of a `svysem_mi` object.
-* The version is 0.3.2, not 0.0.2. Since 0.0.1 the package has added WLSMV, MLR, multigroup replicate-weight standard errors, `predict()`, replicate-weight designs, and three vignettes. NEWS.md lists them.
-* I also expanded MLM and WLSMV in the Description, added examples to `parameterEstimates()` and `standardizedSolution()`, documented what the class methods return, and made `inst/CITATION` take its version from DESCRIPTION.
+The flagged `cat()` calls were inside S4 `show()` methods in `R/class.R` and `R/mi.R`. They now live in `print.svysem()` and `print.svysem_mi()`, which `show()` calls, so autoprinting is unchanged. The only other `cat()` calls are in `print.svysem.summary()` and `print.svysem_mi.summary()`. 
+
+No fitting function and no other exported function writes to the console. The same information is available from the objects: `fit@estimator`, `fit@variance_method`, `fit@df`, `summary(fit)$svysem`, and the `@status` slot of a `svysem_mi` object.
+
+I also expanded MLM and WLSMV in the Description, added examples to `parameterEstimates()` and `standardizedSolution()`, documented what the class methods return, and made `inst/CITATION` take its version from DESCRIPTION.
 
 ## Test environments
 
@@ -19,7 +21,7 @@ This is a resubmission of svysem. The review said: "You write information messag
 
 There were no ERRORs. There was 1 NOTE:
 
-* New submission.
+ "New submission."
 
 The local check on this machine also reports a WARNING that `qpdf` is needed to check the size reduction of PDFs. `qpdf` is not installed here. The package contains no PDF files, and the GitHub Actions checks, which have `qpdf`, report no WARNING.
 
